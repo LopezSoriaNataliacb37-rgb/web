@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESEDE - La marca es la merca</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Bebas Neue';
+
+background:
+radial-gradient(circle at top left,#590623,transparent 30%),
+radial-gradient(circle at bottom right,#590623,transparent 25%),
+#faf7f6;
+
+color:#5b3b3b;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+width:92%;
+margin:20px auto;
+padding:18px 40px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(12px);
+border-radius:30px;
+position:sticky;
+top:15px;
+z-index:100;
+
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:#590623;
+font-size:38px;
+transition:.3s;
+}
+
+nav a:hover{
+color:black;
+}
+
+/* TITULOS */
+
+.hero h1,
+.products h2,
+.video-section h2,
+.titulo{
+
+font-size:50px;
+text-align:center;
+margin-bottom:20px;
+
+}
+
+/* BANNER */
+
+.banner{
+
+width:92%;
+height:520px;
+margin:auto;
+border-radius:35px;
+overflow:hidden;
+position:relative;
+box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+.banner img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.banner::after{
+content:"";
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+90deg,
+rgba(0,0,0,.45),
+transparent
+);
+}
+
+.banner-text{
+position:absolute;
+top:50%;
+left:70px;
+transform:translateY(-50%);
+z-index:5;
+color:white;
+
+}
+
+.banner-text p{
+
+font-size:35px;
+margin-bottom:25px;
+
+}
+
+.banner-text button{
+padding:15px 28px;
+border:none;
+border-radius:50px;
+background:white;
+cursor:pointer;
+font-weight:600;
+
+}
+
+.banner-text a{
+text-decoration:none;
+color:black;
+}
+
+/* PRODUCTOS */
+
+.products{
+padding:80px 8%;
+
+}
+
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:35px;
+
+}
+
+.card-horizontal{
+max-width:650px;
+margin:auto;
+padding:45px;
+text-align:center;
+}
+
+.card-horizontal p{
+max-width:500px;
+margin:auto;
+font-size:18px;
+line-height:1.7;
+font-family:Arial, sans-serif;
+}
+.card{
+
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+border:1px solid rgba(255,255,255,.5);
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.card:hover{
+
+transform:
+translateY(-12px)
+scale(1.02);
+
+}
+
+.card img{
+
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:18px;
+
+}
+
+.card h3{
+margin-top:18px;
+font-size:20px;
+
+}
+
+.card p{
+margin-top:10px;
+line-height:1.6;
+}
+
+.price{
+
+margin-top:10px;
+color:#8a6767;
+
+}
+
+/* NOSOTROS */
+
+#nosotros{
+width:92%;
+margin:auto;
+padding:100px 0;
+
+}
+
+
+
+.cards{
+
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+
+}
+
+.cards .card{
+padding:30px;
+}
+
+.cards h3{
+margin-bottom:15px;
+color:#590623;
+
+}
+
+.cards p{
+line-height:1.7;
+}
+
+/* VIDEO */
+
+.video-section{
+padding:100px 20px;
+text-align:center;
+}
+
+.video-section p{
+margin-bottom:35px;
+}
+
+.video-container{
+max-width:1000px;
+margin:auto;
+overflow:hidden;
+border-radius:30px;
+box-shadow:0 20px 50px rgba(0,0,0,.12);
+
+}
+
+.video-container video{
+width:100%;
+display:block;
+
+}
+
+/* FOOTER */
+
+footer{
+
+width:92%;
+margin:80px auto 40px;
+padding:70px;
+background:
+linear-gradient(
+135deg,
+white,
+#f3e9e9
+);
+
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.footer-container{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:35px;
+
+}
+
+footer h3{
+margin-bottom:20px;
+}
+
+footer a{
+display:block;
+text-decoration:none;
+color:#590623;
+margin-bottom:10px;
+
+}
+
+.newsletter input,
+.newsletter button{
+
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-top:10px;
+
+}
+
+.newsletter button{
+background:#590623;
+color:white;
+cursor:pointer;
+
+}
+
+footer form{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+footer form input,
+footer textarea,
+footer form button{
+padding:15px;
+border:none;
+border-radius:15px;
+font-family:'Bebas Neue';
+}
+
+footer textarea{
+resize:none;
+height:120px;
+}
+
+footer form button{
+background:#590623;
+color:white;
+cursor:pointer;
+}
+
+.copyright{
+text-align:center;
+margin-top:40px;
+
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+header{
+flex-direction:column;
+gap:20px;
+
+}
+
+nav{
+
+flex-wrap:wrap;
+justify-content:center;
+
+}
+
+.banner{
+height:420px;
+
+}
+
+.banner-text{
+left:30px;
+
+}
+
+.hero h1{
+font-size:40px;
+
+}
+
+}
+
+		</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<img src="ESEDElogo.png" width="200">
+<nav>
+<a href="#">Inicio</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#Servicios">Servicios y productos</a>
+<a href="#Galeria">Galería</a>
+<a href="#Contacto">Contacto y ubicación</a>
+</nav>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+<img src="banner.png">
+<div class="banner-text">
+<p>
+Diseños únicos para expresar tu estilo
+</p>
+<button>
+<a href="#Servicios">Comprar ahora</a>
+</button>
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+<h2>
+Descubre nuestra esencia
+</h2>
+<p>
+Conoce el universo ESEDE.
+</p>
+<div class="video-container">
+<video controls autoplay muted loop>
+<source
+src="video-promocional.MP4"
+type="video/mp4">
+</video>
+</div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+<div class="titulo">
+Nosotros
+</div>
+<div class="cards">
+<div class="card">
+<h2>
+¿Quiénes somos?
+</h2>
+<p>
+Somos una marca de camisetas inspirada en creatividad,
+estilo y expresión personal, permitiendo a jóvenes vestirse 
+lo más fieles a sí mismos. Tratamos que los jóvenes se sientan
+bien y únicos con su estilo, que tengan seguridad de demostrarse tal y 
+como son, sin cambiar para encajar en una sociedad llena de normas sobre lo que es normal.
+</p>
+</div>
+<div class="card">
+<h2>
+Historia
+</h2>
+<p>
+Todo comenzó con una idea simple: ¿por qué la ropa juvenil casi siempre intenta hacer que todos se vean iguales?
+Entre tendencias que cambian cada semana y reglas absurdas sobre “cómo deberías verte”, nació nuestra marca como una forma de romper con eso.
+Empezamos diseñando camisetas que no buscaban seguir modas perfectas, sino transmitir personalidad, creatividad y autenticidad.
+</p>
+</div>
+
+<div class="card">
+<h2>
+Misión, visión y valores
+</h2>
+<p>
+<b>Misión:</b><br>
+Inspirar a los jóvenes a expresarse libremente a través de la moda,
+creando camisetas originales que reflejen creatividad,
+personalidad y autenticidad.
+<br><br>
+<b>Visión:</b><br>
+Convertirnos en una marca juvenil reconocida por impulsar
+la autenticidad y la libertad de expresión mediante diseños
+innovadores y originales.
+<br><br>
+<b>Valores:</b><br>
+• Creatividad<br>
+• Originalidad<br>
+• Libertad de expresión<br>
+• Seguridad personal<br>
+• Inclusión<br>
+• Autenticidad
+</p>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="Servicios" class="products">
+<h2>
+Servicios y productos
+</h2>
+<div class="cards"> 
+<div class="card card-horizontal">
+<h2>
+¿Qué ofrece nuestra empresa?
+</h2>
+<p>
+En ESEDE ofrecemos prendas elaboradas con materiales cómodos,
+resistentes y de alta calidad, cuidando cada detalle desde el diseño
+hasta el acabado final.
+</p>
+</div>
+</div>
+
+<br></br>
+<div class="grid">
+<div class="card">
+<img src="playera1.jpeg" width="200">
+<h3>
+Melded heart
+</h3>
+<span class="price">
+$197 MXN
+</span>
+<p>
+Playera con diseño de melted heart +kit de stickers
+</p>
+</div>
+
+<div class="card">
+<img src="playera2.jpeg" width="200">
+<h3>
+Danzante yaqui morado
+</h3>
+<span class="price">
+$130 MXN
+</span>
+<p>
+Playera blanca y morada con diseño de danzante yaqui.
+</p>
+</div>
+
+<div class="card">
+<img src="playera3.jpeg" width="200">
+<h3>
+Camiseta de banda Caravana Mistica
+</h3>
+<span class="price">
+$146 MXN
+</span>
+<p>
+Playera negra y rojo con diseño de banda juvenil Caravana Mistica.
+</p>
+</div>
+
+<div class="card">
+<img src="playera4.jpeg" width="200">
+<h3>
+Camiseta AMALAYON
+</h3>
+<span class="price">
+$150 MXN
+</span>
+<p>
+Playera color morado con diseño de fluego.
+</p>
+</div>
+</div>
+</section>
+
+<!-- GALERIA -->
+
+<section id="Galeria" class="products">
+
+<h2>
+Galería
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="galeria1.jpeg">
+</div>
+
+<div class="card">
+<img src="galeria2.jpeg">
+</div>
+
+<div class="card">
+<img src="galeria3.jpeg">
+</div>
+
+<div class="card">
+<img src="galeria4.jpeg">
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="Contacto">
+
+<div class="footer-container">
+
+<div>
+
+<h3>
+UBICACION
+</h3>
+<a href="https://maps.app.goo.gl/NMDRKsi7TFGn7k5n6">
+Ciudad Obregón, Sonora
+ </a>
+
+</div>
+
+<div>
+
+<h3>
+Redes sociales
+</h3>
+<a href="https://www.instagram.com/sindrxma/">
+ Instagram: @sindrxma
+</a>
+<a href="https://www.facebook.com/SinDrxma">
+Facebook: SinDrxma </a>
+Tiktok: SinDrxma </a>
+</div>
+
+<div>
+<h3>
+Contacto
+</h3>
+
+<a> +52 55 1234 5678 </a>
+
+<a href="#">
+ESEDExx@gmail.com
+</a>
+</div>
+
+<div class="newsletter">
+
+<h3>
+Boletín
+</h3>
+
+<input
+type="email"
+placeholder="Tu correo">
+
+<button>
+Suscribirme
+</button>
+
+</div>
+
+<div>
+
+<h3>
+Formulario de contacto
+</h3>
+
+<form>
+
+<input type="text" placeholder="Nombre">
+
+<input type="email" placeholder="Correo">
+
+<textarea placeholder="Escribe un mensaje"></textarea>
+
+<button>
+Enviar
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+© 2025 ESEDE
+
+</div>
+
+</footer>
+
+</body>
+
+</html>
